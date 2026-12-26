@@ -1,0 +1,6 @@
+change_type: bug_fix
+component: receiver/skywalking
+note: "Fix a crash on JVM metrics that omit `thread` or `cpu`."
+issues: [55000]
+subtext:
+change_logs: []

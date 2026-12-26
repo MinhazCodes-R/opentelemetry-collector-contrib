@@ -50,9 +50,13 @@ func jvmMetricToResourceMetrics(jvmMetric *agent.JVMMetric, sm pmetric.ScopeMetr
 	// memory pool metric to otlp metric
 	memoryPoolMetricToMetrics(jvmMetric.Time, jvmMetric.MemoryPool, sm)
 	// thread metric to otlp metric
-	threadMetricToMetrics(jvmMetric.Time, jvmMetric.Thread, sm)
+	if thread := jvmMetric.GetThread(); thread != nil {
+		threadMetricToMetrics(jvmMetric.Time, thread, sm)
+	}
 	// cpu metric to otpl metric
-	cpuMetricToMetrics(jvmMetric.Time, jvmMetric.Cpu, sm)
+	if cpu := jvmMetric.GetCpu(); cpu != nil {
+		cpuMetricToMetrics(jvmMetric.Time, cpu, sm)
+	}
 }
 
 // gcMetricToMetrics translate gc metrics

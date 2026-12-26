@@ -1,0 +1,6 @@
+change_type: bug_fix
+component: pkg/skywalking
+note: "Fix a crash on segment IDs that contain a single `.` after the 32 hex characters."
+issues: [55000]
+subtext:
+change_logs: []
